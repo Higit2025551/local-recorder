@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Local Recorder",
+  "version": "2.0.0",
+  "minimum_chrome_version": "116",
+  "description": "Ultra-lightweight 100% offline screen, tab & audio recorder — seekable MP4/WebM, drag-out files, live audio meter, instant PNG snapshots.",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "Local Recorder (Alt+Shift+R)",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+R",
+        "mac": "Alt+Shift+R"
+      },
+      "description": "Open or focus Local Recorder"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "tabCapture",
+    "storage"
+  ]
+}

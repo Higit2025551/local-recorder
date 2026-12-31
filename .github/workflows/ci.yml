@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run unit tests
+        run: node --test tests/webm-fix.test.cjs tests/recorder.test.cjs tests/course.test.cjs
+
+      - name: Validate manifests, offline CSP, and package size (< 64 KB)
+        run: |
+          python3 build-package.py
+          python3 - <<'EOF'
+          import json
+          from pathlib import Path
+
+          for name in ("manifest.json", "manifest.firefox.json"):
+              data = json.loads((Path("extension") / name).read_text(encoding="utf-8"))
+              assert data["manifest_version"] == 3, f"{name} must be MV3"
+              assert "host_permissions" not in data, f"{name} must not request host_permissions"
+
+          html = Path("extension/recorder.html").read_text(encoding="utf-8")
+          assert "connect-src 'none'" in html, "Offline CSP connect-src 'none' is required"
+
+          for z in Path("dist").glob("*.zip"):
+              size = z.stat().st_size
+              assert size < 65536, f"{z.name} exceeded 64 KiB budget ({size} bytes)"
+              print(f"OK: {z.name} = {size:,} bytes")
+          EOF
