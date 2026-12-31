@@ -5,13 +5,13 @@
 # Local Recorder
 
 **Record. Drop. Done.**  
-An ultra-lightweight (~46 KB), 100% offline browser extension for recording screens, windows, tabs, or audio — with seekable MP4/WebM export, drag-out files, live audio meter, and instant PNG snapshots.
+An ultra-lightweight (~36 KB), 100% offline browser extension for recording screens, windows, tabs, or audio — with seekable MP4/WebM export, drag-out files, live audio meter, and instant PNG snapshots.
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-amber.svg)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](#why-local-recorder)
-[![Package Size](https://img.shields.io/badge/size-~46_KB-blue.svg)](#install-in-30-seconds)
+[![Package Size](https://img.shields.io/badge/size-~36_KB-blue.svg)](#install-in-30-seconds)
 [![100% Offline](https://img.shields.io/badge/network-connect--src_'none'-orange.svg)](#privacy--legal-boundaries)
 
 </div>
@@ -28,7 +28,7 @@ An ultra-lightweight (~46 KB), 100% offline browser extension for recording scre
 
 Most browser screen recorders suffer from the same handful of frustrations: mandatory accounts, cloud uploads, 30+ MB WebAssembly bundles, `.webm` files whose progress bar can't seek (`Duration: Infinity`), silent recordings you only discover 20 minutes later, or lost footage when a tab closes.
 
-**Local Recorder** strips everything down to the essentials — **zero npm runtime dependencies, zero servers, zero FFmpeg.wasm, ~46 KB zipped**:
+**Local Recorder** strips everything down to the essentials — **zero npm runtime dependencies, zero servers, zero FFmpeg.wasm, ~36 KB zipped**:
 
 - **One-click capture & high-contrast icon**: Easy to spot on both dark and light toolbars; live `REC` / `II` toolbar badge; `Alt+Shift+R` opens or focuses instantly.
 - **Drag-out file card**: As soon as you stop recording, the clip auto-saves *and* appears as a draggable file card (`DownloadURL` in Chromium) — grab and drop it straight onto your Desktop, Explorer/Finder, chat apps, or video editor.
@@ -58,7 +58,7 @@ Most browser screen recorders suffer from the same handful of frustrations: mand
 1. Download the latest `local-recorder-v2.0.0-chrome-edge.zip` from [Releases](../../releases) and unzip it — **or** clone this repo and use the [`extension/`](./extension) folder directly.
 2. Open `chrome://extensions` (or `edge://extensions`).
 3. Turn on **Developer mode** → click **Load unpacked** → select the unzipped folder (the one containing `manifest.json`).
-4. Pin **Local Recorder** to your toolbar (look for the dark squircle with the glowing coral REC dot).
+4. Pin **Local Recorder** to your toolbar (look for the matte-black minimal viewfinder icon with the crisp red REC dot).
 
 ### Firefox
 
